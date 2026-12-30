@@ -34,7 +34,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p _site
-          cat site-source/*.b64 | base64 --decode | brotli --decompress --stdout > _site/index.html
+          brotli --decompress --stdout site-source/game.html.br > _site/index.html
           echo "90c248b17ab2350d5adaec4d5ec546df277570ad92003eb29e9c64dfcb487083  _site/index.html" | sha256sum --check
 
       - name: Configure GitHub Pages
